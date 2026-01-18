@@ -1,0 +1,365 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base styles */
+@layer base {
+  :root {
+    --storm-primary: #7c3aed;
+    --storm-secondary: #a855f7;
+    --thunder-yellow: #facc15;
+    --lightning-flash: #fef08a;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #0f0515 0%, #1a0a2e 50%, #0f0515 100%);
+    color: #f3e8ff;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #1a0a2e;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #7c3aed, #a855f7);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #a855f7, #c084fc);
+  }
+}
+
+/* Component styles */
+@layer components {
+  /* Storm card with electric glow */
+  .storm-card {
+    @apply bg-gradient-to-br from-storm-950/80 to-storm-900/60 backdrop-blur-md rounded-xl border border-storm-700/30;
+    box-shadow: 0 4px 30px rgba(124, 58, 237, 0.15);
+  }
+
+  .storm-card:hover {
+    box-shadow: 0 8px 40px rgba(124, 58, 237, 0.25);
+    border-color: rgba(168, 85, 247, 0.5);
+  }
+
+  /* Lightning button */
+  .btn-lightning {
+    @apply px-6 py-3 bg-gradient-to-r from-thunder-dark via-thunder to-thunder-light text-storm-950 font-bold rounded-lg;
+    @apply transition-all duration-300 transform hover:scale-105;
+    box-shadow: 0 0 20px rgba(250, 204, 21, 0.4);
+  }
+
+  .btn-lightning:hover {
+    box-shadow: 0 0 30px rgba(250, 204, 21, 0.6), 0 0 60px rgba(250, 204, 21, 0.3);
+  }
+
+  /* Storm button */
+  .btn-storm {
+    @apply px-6 py-3 bg-gradient-to-r from-storm-700 via-storm-600 to-storm-500 text-white font-semibold rounded-lg;
+    @apply transition-all duration-300 transform hover:scale-105;
+    box-shadow: 0 0 15px rgba(124, 58, 237, 0.3);
+  }
+
+  .btn-storm:hover {
+    box-shadow: 0 0 25px rgba(124, 58, 237, 0.5), 0 0 50px rgba(168, 85, 247, 0.3);
+  }
+
+  /* Multiplier badges by storm level */
+  .multiplier-drizzle {
+    @apply bg-gray-600/80 text-gray-200;
+  }
+
+  .multiplier-rain {
+    @apply bg-blue-600/80 text-blue-100;
+  }
+
+  .multiplier-storm {
+    @apply bg-storm-600/80 text-storm-100;
+  }
+
+  .multiplier-lightning {
+    @apply bg-gradient-to-r from-storm-500 to-thunder text-white;
+  }
+
+  .multiplier-thunder {
+    @apply bg-gradient-to-r from-thunder-dark via-thunder to-thunder-light text-storm-950 font-bold;
+    animation: electric-pulse 1s ease-in-out infinite;
+  }
+
+  .multiplier-supercell {
+    @apply bg-gradient-to-r from-orange-500 via-red-500 to-pink-500 text-white font-bold;
+    animation: supercell-glow 0.8s ease-in-out infinite;
+  }
+
+  .multiplier-thunderstrike {
+    @apply bg-gradient-to-r from-thunder via-white to-thunder text-storm-950 font-black;
+    animation: thunderstrike-flash 0.5s ease-in-out infinite;
+  }
+
+  /* Storm level indicators */
+  .storm-level-indicator {
+    @apply w-3 h-3 rounded-full;
+  }
+
+  .storm-level-drizzle {
+    @apply bg-gray-400;
+  }
+
+  .storm-level-rain {
+    @apply bg-blue-400;
+  }
+
+  .storm-level-storm {
+    @apply bg-storm-400;
+  }
+
+  .storm-level-lightning {
+    @apply bg-thunder;
+    box-shadow: 0 0 10px rgba(250, 204, 21, 0.5);
+  }
+
+  .storm-level-thunder {
+    @apply bg-thunder;
+    animation: thunder-glow 0.5s ease-in-out infinite;
+  }
+
+  .storm-level-supercell {
+    @apply bg-gradient-to-r from-orange-400 to-red-500;
+    animation: supercell-spin 2s linear infinite;
+  }
+
+  .storm-level-thunderstrike {
+    @apply bg-white;
+    animation: strike-flash 0.3s ease-in-out infinite;
+  }
+
+  /* Live indicator */
+  .live-indicator {
+    @apply w-2.5 h-2.5 bg-green-500 rounded-full;
+    animation: live-pulse 1.5s ease-in-out infinite;
+  }
+
+  /* Thunder bonus badge */
+  .thunder-bonus-badge {
+    @apply inline-flex items-center gap-1 px-3 py-1 bg-gradient-to-r from-thunder-dark via-thunder to-thunder-light;
+    @apply text-storm-950 font-bold text-sm rounded-full;
+    box-shadow: 0 0 15px rgba(250, 204, 21, 0.5);
+  }
+}
+
+/* Utility styles */
+@layer utilities {
+  /* Text gradients */
+  .text-gradient-storm {
+    @apply bg-gradient-to-r from-storm-400 via-storm-300 to-thunder bg-clip-text text-transparent;
+  }
+
+  .text-gradient-thunder {
+    @apply bg-gradient-to-r from-thunder-dark via-thunder to-thunder-light bg-clip-text text-transparent;
+  }
+
+  .text-gradient-lightning {
+    @apply bg-gradient-to-r from-thunder via-white to-thunder bg-clip-text text-transparent;
+  }
+
+  /* Glow effects */
+  .glow-storm {
+    text-shadow: 0 0 10px rgba(124, 58, 237, 0.5), 0 0 20px rgba(168, 85, 247, 0.3);
+  }
+
+  .glow-thunder {
+    text-shadow: 0 0 10px rgba(250, 204, 21, 0.6), 0 0 20px rgba(250, 204, 21, 0.4);
+  }
+
+  .glow-lightning {
+    text-shadow: 0 0 15px rgba(250, 204, 21, 0.8), 0 0 30px rgba(250, 204, 21, 0.5), 0 0 45px rgba(255, 255, 255, 0.3);
+  }
+
+  /* Font family for numbers/display */
+  .font-display {
+    font-family: 'Orbitron', monospace;
+  }
+}
+
+/* Custom animations */
+@keyframes electric-pulse {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(250, 204, 21, 0.5), 0 0 10px rgba(250, 204, 21, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(250, 204, 21, 0.8), 0 0 25px rgba(250, 204, 21, 0.5);
+  }
+}
+
+@keyframes supercell-glow {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(249, 115, 22, 0.6), 0 0 20px rgba(239, 68, 68, 0.4);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(249, 115, 22, 0.8), 0 0 40px rgba(239, 68, 68, 0.6);
+    transform: scale(1.02);
+  }
+}
+
+@keyframes thunderstrike-flash {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(250, 204, 21, 1), 0 0 40px rgba(255, 255, 255, 0.8);
+    opacity: 1;
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(250, 204, 21, 1), 0 0 80px rgba(255, 255, 255, 1);
+    opacity: 0.9;
+  }
+}
+
+@keyframes thunder-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(250, 204, 21, 0.8);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(250, 204, 21, 1), 0 0 25px rgba(250, 204, 21, 0.5);
+  }
+}
+
+@keyframes supercell-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes strike-flash {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 1);
+  }
+  50% {
+    opacity: 0.7;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 1), 0 0 40px rgba(250, 204, 21, 0.8);
+  }
+}
+
+@keyframes live-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.2);
+  }
+}
+
+/* Lightning bolt animation for background */
+@keyframes lightning-strike {
+  0% {
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+  }
+  2% {
+    opacity: 0.5;
+  }
+  3% {
+    opacity: 1;
+  }
+  4% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.lightning-bg {
+  animation: lightning-strike 8s infinite;
+}
+
+/* Rain effect */
+.rain-drop {
+  position: absolute;
+  width: 2px;
+  height: 20px;
+  background: linear-gradient(180deg, transparent, rgba(168, 85, 247, 0.6));
+  animation: rain-fall 1s linear infinite;
+}
+
+/* Storm clouds effect */
+.storm-cloud {
+  position: absolute;
+  background: radial-gradient(ellipse at center, rgba(124, 58, 237, 0.3) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(30px);
+  animation: cloud-drift 30s linear infinite;
+}
+
+/* Thunder bonus glow effect */
+.thunder-bonus-active {
+  position: relative;
+}
+
+.thunder-bonus-active::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(45deg, #facc15, #fbbf24, #fcd34d, #facc15);
+  border-radius: inherit;
+  z-index: -1;
+  animation: thunder-bonus-rotate 3s linear infinite;
+}
+
+@keyframes thunder-bonus-rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .storm-card {
+    @apply rounded-lg;
+  }
+
+  .btn-lightning,
+  .btn-storm {
+    @apply px-4 py-2 text-sm;
+  }
+}
+
+/* Accessibility - reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
